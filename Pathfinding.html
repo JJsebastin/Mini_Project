@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathfinding Algorithm Visualizer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="pathfinding.css">
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-route"></i> Pathfinding Algorithm Visualizer</h1>
+    </header>
+
+    <div class="container">
+        <div class="controls">
+            <div class="control-row">
+                <div class="control-group">
+                    <label><i class="fas fa-project-diagram"></i> Algorithm</label>
+                    <select id="algorithm-select">
+                        <option value="astar">A* Search</option>
+                        <option value="dijkstra">Dijkstra's Algorithm</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label><i class="fas fa-tachometer-alt"></i> Speed</label>
+                    <input type="range" id="speed-slider" min="1" max="10" value="5">
+                </div>
+
+                <div class="control-group button-pair">
+                    <button id="add-wall-btn" class="btn">
+                        <i class="fas fa-wall"></i> Add Walls
+                    </button>
+                    <button id="add-weight-btn" class="btn">
+                        <i class="fas fa-weight-hanging"></i> Add Weights
+                    </button>
+                </div>                
+            </div>
+
+            <div class="button-group">
+                <button id="start-btn" class="btn btn-primary">
+                    <i class="fas fa-play"></i> Visualize
+                </button>
+                <button id="pause-btn" class="btn" disabled>
+                    <i class="fas fa-pause"></i> Pause
+                </button>
+                <button id="clear-path-btn" class="btn">
+                    <i class="fas fa-eraser"></i> Clear Path
+                </button>
+                <button id="clear-board-btn" class="btn btn-danger">
+                    <i class="fas fa-broom"></i> Clear Board
+                </button>
+            </div>
+        </div>
+
+        <div class="visualization-area">
+            <div class="grid-container" id="grid"></div>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color start"></div>
+                    <span>Start Node</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color end"></div>
+                    <span>End Node</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color wall"></div>
+                    <span>Wall</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color visited"></div>
+                    <span>Visited</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color path"></div>
+                    <span>Shortest Path</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color weight"></div>
+                    <span>Weight</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="algorithm-info">
+            <div class="info-header">
+                <h2 id="algorithm-title">Select an Algorithm</h2>
+                <div class="complexity">
+                    <div class="complexity-item">
+                        <span class="complexity-label">Time:</span>
+                        <span id="time-complexity" class="complexity-value">-</span>
+                    </div>
+                    <div class="complexity-item">
+                        <span class="complexity-label">Space:</span>
+                        <span id="space-complexity" class="complexity-value">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-content">
+                <div class="description">
+                    <h3>Description</h3>
+                    <div id="algorithm-description">
+                        Select an algorithm to view its description.
+                    </div>
+                </div>
+                <div class="pseudocode">
+                    <h3>Pseudocode</h3>
+                    <pre id="pseudocode"></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="metrics">
+            <div class="metric">
+                <span class="metric-label">Nodes Visited:</span>
+                <span id="visited-count" class="metric-value">0</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Path Length:</span>
+                <span id="path-length" class="metric-value">0</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Time Taken:</span>
+                <span id="time-taken" class="metric-value">0ms</span>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="back-container">
+        <a href="Home.html" class="btn btn-back">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+    </div> 
+
+    <script src="pathfinding.js"></script>
+</body>
+</html>

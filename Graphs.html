@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Algorithm Visualizer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Graphs.css">
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-project-diagram"></i> Graph Algorithm Visualizer</h1>
+    </header>
+
+    <div class="container">
+        <div class="controls">
+            <div class="control-row">
+                <div class="control-group">
+                    <label><i class="fas fa-algorithm"></i> Algorithm</label>
+                    <select id="algorithm-select">
+                        <option value="bfs">Breadth-First Search (BFS)</option>
+                        <option value="dfs">Depth-First Search (DFS)</option>
+                        <option value="kruskal">Kruskal's MST</option>
+                        <option value="prim">Prim's MST</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label><i class="fas fa-tachometer-alt"></i> Speed</label>
+                    <input type="range" id="speed-slider" min="1" max="10" value="5">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="add-node-btn" class="btn btn-primary">
+                    <i class="fas fa-plus-circle"></i> Add Node
+                </button>
+                <button id="add-edge-btn" class="btn btn-primary">
+                    <i class="fas fa-link"></i> Add Edge
+                </button>
+                <button id="delete-btn" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+                <button id="directed-btn" class="btn btn-secondary">
+                    <i class="fas fa-arrow-right"></i> Directed
+                </button>
+                <button id="random-btn" class="btn btn-secondary">
+                    <i class="fas fa-random"></i> Random
+                </button>
+                <button id="clear-btn" class="btn btn-danger">
+                    <i class="fas fa-broom"></i> Clear
+                </button>
+            </div>
+        </div>
+
+        <div class="visualization">
+            <canvas id="graph-canvas"></canvas>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="block default"></div>
+                    <span>Unvisited Node</span>
+                </div>
+                <div class="legend-item">
+                    <div class="block checking"></div>
+                    <span>Visited Node</span>
+                </div>
+                <div class="legend-item">
+                    <div class="block current"></div>
+                    <span>Current Node</span>
+                </div>
+                <div class="legend-item">
+                    <div class="block range"></div>
+                    <span>In Queue/Stack</span>
+                </div>
+                <div class="legend-item">
+                    <div class="block found"></div>
+                    <span>Included Edge</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="algorithm-details">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="pseudocode">
+                    <i class="fas fa-code"></i> Pseudocode
+                </button>
+                <button class="tab-btn" data-tab="complexity">
+                    <i class="fas fa-stopwatch"></i> Complexity
+                </button>
+                <button class="tab-btn" data-tab="description">
+                    <i class="fas fa-info-circle"></i> Description
+                </button>
+            </div>
+            
+            <div class="tab-pane active" id="pseudocode">
+                <h3><i class="fas fa-code"></i> Algorithm Pseudocode</h3>
+                <pre id="pseudocode-text">Select an algorithm to view pseudocode</pre>
+            </div>
+            
+            <div class="tab-pane" id="complexity">
+                <h3><i class="fas fa-stopwatch"></i> Time & Space Complexity</h3>
+                <div id="complexity-text">
+                    <p><strong>Time Complexity:</strong> <span id="time-complexity">-</span></p>
+                    <p><strong>Space Complexity:</strong> <span id="space-complexity">-</span></p>
+                </div>
+            </div>
+            
+            <div class="tab-pane" id="description">
+                <h3><i class="fas fa-info-circle"></i> Algorithm Description</h3>
+                <div id="description-text">
+                    Select an algorithm to view description
+                </div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <div id="status">
+                <i class="fas fa-info-circle"></i>
+                <span id="status-message">Ready to visualize algorithms!</span>
+            </div>
+            <div id="stats">
+                <span><i class="fas fa-sitemap"></i> Nodes: <span id="node-count">0</span></span>
+                <span><i class="fas fa-link"></i> Edges: <span id="edge-count">0</span></span>
+                <span><i class="fas fa-step-forward"></i> Step: <span id="step-counter">0/0</span></span>
+            </div>
+        </div>
+
+        <div class="button-group control-buttons">
+            <button id="start-btn" class="btn btn-success">
+                <i class="fas fa-play"></i> Start
+            </button>
+            <button id="pause-btn" class="btn btn-warning" disabled>
+                <i class="fas fa-pause"></i> Pause
+            </button>
+            <button id="prev-step" class="btn btn-primary" disabled>
+                <i class="fas fa-backward"></i> Previous
+            </button>
+            <button id="next-step" class="btn btn-primary" disabled>
+                <i class="fas fa-forward"></i> Next
+            </button>
+            <button id="reset-btn" class="btn btn-danger">
+                <i class="fas fa-undo"></i> Reset
+            </button>
+        </div>
+    </div>
+
+    <div class="back-container">
+        <a href="Home.html" class="btn btn-back">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+    </div> 
+    <script src="Graphs.js"></script>
+</body>
+</html>

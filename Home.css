@@ -1,0 +1,291 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #ffffff;
+    color: #222;
+}
+/* Scrolling Text Container */
+.scrolling-text {
+    flex: 1; /* Expands between logo and navigation */
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+/* Scrolling Animation */
+.scrolling-text p {
+    display: inline-block;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #007bff;
+    animation: scrollText 10s linear infinite;
+}
+
+/* Keyframes for Smooth Scrolling */
+@keyframes scrollText {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+
+/* HEADER SECTION */
+/* HEADER SECTION */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    padding: 15px 50px; /* More spacing for better alignment */
+    z-index: 1000; /* Ensures header is always on top */
+}
+
+/* Logo */
+.logo img {
+    width: 140px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.logo img:hover {
+    transform: scale(1.1);
+}
+
+/* Navigation */
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin: 0 15px; /* Reduced spacing for better balance */
+}
+
+nav ul li a {
+    text-decoration: none;
+    font-weight: 600;
+    color: #222;
+    font-size: 1.1rem;
+    transition: 0.3s;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+nav ul li a:hover {
+    color: #ffffff;
+    background: linear-gradient(120deg, #007bff, #00d4ff);
+    box-shadow: 0 3px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* Responsive Header */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 20px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    nav ul li {
+        margin: 8px 0;
+    }
+}
+
+
+/* Hero Section */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /* Ensures responsiveness */
+    text-align: center;
+    padding: 120px 20px;
+    gap: 40px; /* Adds spacing between text and image */
+    min-height: 80vh;
+}
+
+/* Hero Text */
+.hero-text {
+    flex: 1;
+    max-width: 550px;
+}
+
+.hero-text h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #222;
+    line-height: 1.3;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+/* Hero Image */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 90%;
+    max-width: 500px;
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+
+
+/* Moving AlgoVision Text */
+.moving-text {
+    font-size: 3rem;
+    font-weight: 700;
+    display: inline-block;
+    background: linear-gradient(45deg, #007bff, #00d4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    animation: moveText 4s linear infinite alternate;
+}
+
+/* Animation */
+@keyframes moveText {
+    0% {
+        transform: translateX(-10px);
+    }
+    100% {
+        transform: translateX(10px);
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .hero-text h2 {
+        font-size: 2.2rem;
+    }
+
+    .hero-text p {
+        font-size: 1.1rem;
+    }
+    
+    .hero-image img {
+        width: 100%;
+    }
+}
+
+/* ALGORITHM SECTIONS */
+.intro {
+    text-align: center;
+    padding: 40px 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.intro h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #222;
+}
+
+.intro p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+.algorithms {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 60px;
+}
+
+.algorithm-box {
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.algorithm-box:hover {
+    transform: scale(1.05);
+}
+
+.algorithm-box img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+.algorithm-box h3 {
+    font-size: 1.5rem;
+    margin: 15px 0;
+}
+
+.algorithm-box p {
+    color: #666;
+}
+
+footer {
+    background: #f9f9f9; /* soft white background */
+    color: #333; /* dark gray text for readability */
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    border-top: 2px solid #e0e0e0; /* subtle top border */
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05); /* soft shadow for separation */
+}
+
+footer p {
+    margin: 0;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+    font-size: 1rem;
+    color: #555;
+}
+
+/* Optional: Decorative subtle line */
+footer::before {
+    content: '';
+    display: block;
+    margin: 0 auto 15px;
+    width: 60px;
+    height: 3px;
+    background: #007bff;
+    border-radius: 5px;
+}
+

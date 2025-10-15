@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Algorithm Visualizer</title>
+    <link rel="stylesheet" href="sorting.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1><i class="fas fa-sort-amount-down-alt"></i> Sorting Algorithm Visualizer</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Controls Section -->
+        <section class="controls-section">
+            <div class="controls">
+                <div class="control-group">
+                    <button id="generate-array" class="btn">
+                        <i class="fas fa-sync-alt"></i> New Array
+                    </button>
+                </div>
+
+                <div class="control-group">
+                    <label for="array-size"> <i class="fas fa-sliders-h"></i> Size: <span id="size-value">30</span></label>
+                    <input type="range" id="array-size" min="5" max="100" value="30">
+                </div>
+
+                <div class="control-group">
+                    <label for="algorithm-select"><i class="fas fa-project-diagram"></i>Algorithm:</label>
+                    <select id="algorithm-select" class="dropdown">
+                        <option value="bubble">Bubble Sort</option>
+                        <option value="selection">Selection Sort</option>
+                        <option value="insertion">Insertion Sort</option>
+                        <option value="merge">Merge Sort</option>
+                        <option value="quick">Quick Sort</option>
+                        <option value="heap">Heap Sort</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="speed-control"> <i class="fas fa-tachometer-alt"></i>  Speed: <span id="speed-value">50</span></label>
+                    <input type="range" id="speed-control" min="1" max="100" value="50">
+                </div>
+
+                <div class="control-group">
+                    <button id="sort-array" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Sort
+                    </button>
+                    <button id="pause-btn" class="btn" disabled>
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                </div>
+
+                <div class="control-group">
+                    <button id="step-sort" class="btn">
+                        <i class="fas fa-step-forward"></i> Step
+                    </button>
+                    <button id="reset-btn" class="btn">
+                        <i class="fas fa-undo"></i> Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- New Array Type Selection -->
+            <div class="array-options">
+                <label>Array Type:</label>
+                <div class="radio-group">
+                    <input type="radio" id="random-array" name="array-type" value="random" checked>
+                    <label for="random-array">Random</label>
+                    <input type="radio" id="nearly-sorted" name="array-type" value="nearly-sorted">
+                    <label for="nearly-sorted">Nearly Sorted</label>
+                    <input type="radio" id="reverse-sorted" name="array-type" value="reverse-sorted">
+                    <label for="reverse-sorted">Reverse Sorted</label>
+                    <input type="radio" id="few-unique" name="array-type" value="few-unique">
+                    <label for="few-unique">Few Unique</label>
+                </div>
+            </div>
+
+            <!-- New Custom Array Input -->
+            <div class="custom-array-group">
+                <label for="custom-array-input">Custom Array (comma separated):</label>
+                <div class="custom-array-input">
+                    <input type="text" id="custom-array-input" placeholder="e.g. 5,3,8,1,2">
+                    <button id="set-custom-array" class="btn">Set</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualization Container -->
+        <section class="visualization-section">
+            <div id="array-container" class="array-container"></div>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="color-box comparing"></div>
+                    <span>Comparing</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box swapping"></div>
+                    <span>Swapping</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box sorted"></div>
+                    <span>Sorted</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box pivot"></div>
+                    <span>Pivot</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Performance Metrics -->
+        <section class="metrics-section">
+            <div class="metric">
+                <span class="metric-label">Comparisons:</span>
+                <span id="comparison-count" class="metric-value">0</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Swaps:</span>
+                <span id="swap-count" class="metric-value">0</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Time:</span>
+                <span id="time-taken" class="metric-value">0ms</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Current Step:</span>
+                <span id="current-step" class="metric-value">0/0</span>
+            </div>
+        </section>
+
+        <!-- Explanation Section -->
+        <section class="explanation-section">
+            <h2>Algorithm Steps</h2>
+            <div class="step-controls">
+                <button id="prev-step" class="btn" disabled>
+                    <i class="fas fa-step-backward"></i> Prev
+                </button>
+                <button id="next-step" class="btn" disabled>
+                    <i class="fas fa-step-forward"></i> Next
+                </button>
+            </div>
+            <div id="explanation" class="explanation-content">
+                <p>Select an algorithm and click "Sort" or "Step" to begin visualization.</p>
+            </div>
+        </section>
+
+        <!-- Algorithm Information Section -->
+        <section class="algorithm-info">
+            <div class="info-header">
+                <h2 id="algorithm-title">Select an Algorithm</h2>
+                <div class="complexity-info">
+                    <div class="complexity-item">
+                        <span>Time Complexity:</span>
+                        <span id="time-complexity" class="complexity-value">-</span>
+                    </div>
+                    <div class="complexity-item">
+                        <span>Space Complexity:</span>
+                        <span id="space-complexity" class="complexity-value">-</span>
+                    </div>
+                    <div class="complexity-item">
+                        <span>Stability:</span>
+                        <span id="stability" class="complexity-value">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-content">
+                <div class="description">
+                    <h3>Description</h3>
+                    <p id="algorithm-description">Choose a sorting algorithm from the dropdown to see its description.</p>
+                </div>
+                <div class="pseudocode">
+                    <h3>Pseudocode</h3>
+                    <pre id="pseudocode"></pre>
+                </div>
+            </div>
+
+            <div class="use-cases">
+                <h3>When to Use</h3>
+                <ul id="use-cases-list">
+                    <li>Select an algorithm to see its recommended use cases</li>
+                </ul>
+            </div>
+        </section>
+        <div><button class="back">
+            <a href="Home.html">Back to home</a>
+        </button></div>
+    </main>
+
+    <script src="sorting.js"></script>
+</body>
+</html>
